@@ -59,44 +59,60 @@
 
         /* ---- Hero ---- */
         .hero {
-            padding: 120px 0 80px;
-            text-align: center;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 26%;
+            gap: 22px clamp(32px, 4vw, 44px);
+            padding: 72px 0 56px;
         }
 
         .hero h1 {
-            font-size: 64px;
+            font-size: clamp(36px, 5vw, 48px);
             font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-            color: var(--text);
+            letter-spacing: -0.025em;
+            line-height: 1.2;
         }
 
-        .hero .tagline {
-            font-size: 28px;
-            font-weight: 400;
-            color: var(--gray);
-            margin-bottom: 12px;
+        .hero h1 span {
+            display: inline-block;
+            font-size: 0.64em;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: #606065;
         }
 
-        .hero .affiliation {
-            font-size: 19px;
-            color: var(--gray);
-            margin-bottom: 32px;
+        .hero-photo {
+            grid-column: 2;
+            grid-row: 1 / 4;
+            align-self: center;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background: #e5e5e7;
+            border: 1px solid var(--border);
+            border-radius: 12px;
         }
 
-        .hero .affiliation a {
+        .hero-bio {
+            font-size: 16.5px;
+            line-height: 1.65;
+            text-wrap: pretty;
+        }
+
+        .hero-bio p + p {
+            margin-top: 14px;
+        }
+
+        .hero-bio a {
             color: var(--accent);
             text-decoration: none;
         }
 
-        .hero .affiliation a:hover {
+        .hero-bio a:hover {
             text-decoration: underline;
         }
 
         .social-links {
             display: flex;
-            justify-content: center;
-            gap: 16px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
@@ -104,7 +120,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 8px 20px;
+            padding: 8px 14px;
             border-radius: 980px;
             background: var(--card-bg);
             color: var(--text);
@@ -294,6 +310,12 @@
             font-weight: 600;
         }
 
+        .task-grid {
+            display: grid;
+            grid-template-columns: 260px 260px minmax(0, 1fr);
+            gap: 20px;
+        }
+
         .task-row {
             display: flex;
             align-items: center;
@@ -354,23 +376,38 @@
 
         /* ---- Responsive ---- */
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 40px;
+            .hero {
+                grid-template-columns: minmax(0, 1fr) clamp(60px, 18vw, 96px);
+                gap: 20px 14px;
+                padding: 36px 0 40px;
             }
-            .hero .tagline {
-                font-size: 21px;
+            .hero h1 {
+                align-self: center;
+                font-size: clamp(24px, 7.2vw, 38px);
+            }
+            .hero-photo {
+                grid-row: 1;
+                border-radius: 8px;
+            }
+            .hero-bio, .social-links {
+                grid-column: 1 / -1;
+            }
+            .hero-bio {
+                font-size: 16px;
             }
             .section-title {
                 font-size: 36px;
             }
-            .hero {
-                padding: 80px 0 60px;
-            }
             section {
                 padding: 60px 0;
             }
-            .task-row {
+            .task-grid, .task-row {
+                display: flex;
                 flex-direction: column;
+            }
+            .task-grid img, .task-grid video {
+                align-self: center;
+                max-width: 100%;
             }
             .task-row img {
                 width: 100%;
@@ -381,9 +418,14 @@
 <body>
     <div class="container">
         <header class="hero">
-            <h1>Yongzhong Wang</h1>
-            <p class="tagline">Embodied Intelligence &amp; Computer Vision</p>
-            <p class="affiliation">Undergraduate @ <a href="https://www.sustech.edu.cn/en/" target="_blank">SUSTech</a> &middot; Research Assistant @ <a href="https://zhengfenglab.com/" target="_blank">VIP Lab</a></p>
+            <h1>Yongzhong Wang <span lang="zh-Hans">王永仲</span></h1>
+            <div class="hero-photo" aria-hidden="true"></div>
+            <div class="hero-bio">
+                <p>Hi! I’m a fourth-year undergraduate studying Computer Science at the <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">Southern University of Science and Technology (SUSTech)</a>. I work with <a href="https://sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">Prof. Feng Zheng</a> in the VIP Lab at SUSTech and with <a href="https://cs.sjtu.edu.cn/en/jiaoshiml/dingyue.html" target="_blank" rel="noopener">Dr. Yue Ding</a> at Shanghai Jiao Tong University (SJTU).</p>
+                <p>My research interests lie in <strong>Embodied AI and Robot Learning</strong>. My long-term goal is to build robots that can learn from their own interactions with the physical world with minimal human supervision. I am particularly interested in how robots can use <strong>visual feedback and memory</strong> to track their progress, verify the outcomes of their actions, and recover from failures over long horizons.</p>
+                <p>So far, I have explored these questions through <a href="https://radar-iros.netlify.app/" target="_blank" rel="noopener">autonomous data generation for robotic manipulation</a> and <a href="https://arxiv.org/abs/2609.20388" target="_blank" rel="noopener">vision-and-language navigation</a>.</p>
+                <p><strong>I am currently seeking PhD opportunities in robotics and embodied AI for Fall 2027.</strong> Please feel free to <a href="mailto:wangyz2023@mail.sustech.edu.cn">reach out</a> if you’re interested in discussing research or potential collaborations!</p>
+            </div>
             <div class="social-links">
                 <a href="https://github.com/kite-sense" class="social-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                 <a href="https://scholar.google.com/citations?user=mc9eDBwAAAAJ&hl=en" class="social-link" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 50 384 420" fill="currentColor" style="vertical-align:-0.15em"><path d="M343.759 106.662V79.43l19.765-15.43H149.634L20.476 176.274h85.656c-.155 2.125-.219 4.046-.219 6.226 0 20.845 7.219 38.087 21.672 51.861 14.453 13.797 32.251 20.648 53.327 20.648 4.923 0 9.75-.368 14.438-1.024-2.907 6.501-4.375 12.523-4.375 18.142 0 9.875 4.5 20.43 13.467 31.642-39.234 2.67-68.061 9.733-86.437 21.163-10.531 6.499-19 14.704-25.39 24.531-6.391 9.899-9.578 20.515-9.578 31.962 0 9.648 2.062 18.336 6.219 26.062 4.157 7.726 9.578 14.07 16.312 18.984 6.718 4.968 14.469 9.101 23.219 12.469 8.734 3.344 17.406 5.719 26.061 7.063 8.627 1.342 17.205 1.998 25.706 1.998 13.469 0 26.954-1.734 40.547-5.187 13.562-3.485 26.28-8.641 38.171-15.493 11.859-6.805 21.515-16.086 28.922-27.718 7.39-11.68 11.095-24.805 11.095-39.336 0-11.016-2.25-21.039-6.75-30.141-4.469-9.072-9.938-16.541-16.453-22.344-6.501-5.813-13-11.155-19.515-15.968-6.501-4.845-12-9.75-16.469-14.813-4.485-5.047-6.734-10.054-6.734-14.984 0-4.921 1.734-9.672 5.216-14.266 3.454-4.609 7.674-9.048 12.61-13.306 4.937-4.249 9.875-8.968 14.796-14.133 4.921-5.147 9.141-11.827 12.61-20.008 3.485-8.179 5.203-17.445 5.203-27.757 0-13.453-2.547-24.461-7.547-33.313-.594-1.022-1.218-1.803-1.875-3.022l56.907-46.672v17.118c-7.394.93-6.624 5.346-6.624 10.636v128.667c0 5.958 4.875 10.834 10.834 10.834h3.989c5.958 0 10.834-4.875 10.834-10.834V117.293c0-5.277.777-9.688-6.562-10.63zM236.399 329.141c1.141.75 3.704 2.781 7.718 6.038 4.05 3.243 6.797 5.696 8.266 7.414 1.439 1.664 3.579 4.165 6.376 7.547 2.813 3.374 4.718 6.304 5.719 8.734 1 2.477 2.016 5.461 3.046 8.946.986 3.445 1.485 6.976 1.485 10.562 0 17.048-6.563 29.68-19.656 37.859-13.125 8.181-28.767 12.274-46.938 12.274-9.187 0-18.203-1.093-27.062-3.195-8.843-2.117-17.312-5.336-25.39-9.602-8.079-4.258-14.578-10.203-19.501-17.797-4.937-7.64-7.406-16.414-7.406-26.25 0-10.32 2.797-19.29 8.422-26.906 5.593-7.626 12.938-13.392 22.032-17.315 9.062-3.946 18.249-6.742 27.562-8.398 9.312-1.702 18.797-2.555 28.438-2.555 4.469 0 7.936.251 10.405.696.455.219 3.032 2.07 7.735 5.563 4.704 3.462 7.625 5.595 8.75 6.384zm-3.358-100.578c-7.407 8.859-17.735 13.288-30.954 13.288-11.859 0-22.297-4.765-31.265-14.312-9-9.523-15.422-20.328-19.344-32.431-3.938-12.109-5.906-23.984-5.906-35.648 0-13.694 3.595-25.352 10.781-34.976 7.187-9.65 17.499-14.485 30.938-14.485 11.875 0 22.374 5.038 31.437 15.157 9.094 10.085 15.61 21.413 19.517 33.968 3.922 12.539 5.873 24.53 5.873 35.984 0 13.447-3.703 24.61-11.077 33.454z"/></svg> Scholar</a>
@@ -441,16 +483,16 @@
                     <li><b>VLM-Simulation Bridge:</b> Engineered a seamless pipeline connecting RLBench camera renders with the GPT-4V API, enabling the generation of Set-of-Mark visual prompts and the automated extraction of semantic "grasp" and "target" keypoints based on natural-language instructions.</li>
                     <li><b>Benchmarking &amp; Analysis:</b> Successfully deployed this adapted framework to rigorously evaluate multi-step tasks, exposing the inherent limitations of 2D-pixel heuristics in complex contact dynamics, which directly motivated the architecture of our IROS 2026 submission (RADAR).</li>
                 </ul>
-                <div style="display:grid;grid-template-columns:260px 260px 1fr;gap:20px;margin-bottom:8px;">
+                <div class="task-grid" style="margin-bottom:8px;">
                     <img src="moka_sim/trash_in_bin/annotated_image.jpg" alt="Annotated keypoints" loading="lazy" style="width:260px;height:220px;object-fit:cover;border-radius:8px;">
                     <img src="moka_sim/trash_in_bin/motion_image.jpg" alt="Planned trajectory" loading="lazy" style="width:260px;height:220px;object-fit:cover;border-radius:8px;">
                     <video autoplay loop muted playsinline style="width:100%;max-width:260px;height:220px;object-fit:cover;border-radius:8px;">
                         <source src="moka_sim/trash_in_bin/moka_rubbish_bin.mp4" type="video/mp4">
                     </video>
                 </div>
-                <div style="display:grid;grid-template-columns:260px 260px 1fr;gap:20px;margin-bottom:28px;">
+                <div class="task-grid" style="margin-bottom:28px;">
                     <div style="grid-column:1/3;">
-                        <h4 style="font-size:17px;font-weight:600;margin-bottom:6px;white-space:nowrap;">Move the crumpled paper into the trash can</h4>
+                        <h4 style="font-size:17px;font-weight:600;margin-bottom:6px;">Move the crumpled paper into the trash can</h4>
                         <p style="font-size:15px;color:var(--gray);line-height:1.6;">Grasp <span style="color:var(--text);font-weight:500;">crumpled paper</span> at <span style="color:var(--text);font-weight:500;">P3</span>, target <span style="color:var(--text);font-weight:500;">trash can</span> at <span style="color:var(--text);font-weight:500;">Q1</span>, motion: <span style="color:var(--text);font-weight:500;">downward</span></p>
                     </div>
                     <p style="font-size:15px;color:var(--gray);line-height:1.6;"><b style="color:#1d1d1f;">Failure case:</b> 2D-to-3D coordinate projection error caused the gripper to miss the crumpled paper entirely.</p>
@@ -459,7 +501,7 @@
                     <img src="moka_sim/phone_on_base/annotated_image.jpg" alt="Phone on base annotated" loading="lazy">
                     <img src="moka_sim/phone_on_base/motion_image.jpg" alt="Phone on base motion" loading="lazy">
                     <div class="task-info">
-                        <h4 style="font-size:17px;font-weight:600;margin-bottom:6px;white-space:nowrap;">Move the phone onto its base</h4>
+                        <h4>Move the phone onto its base</h4>
                         <p><b style="color:#1d1d1f;">Failure case:</b> grasp keypoints <span>P5</span> incorrectly land on the <span>base</span> instead of the phone, highlighting the limitation of 2D visual prompting in ambiguous object boundaries.</p>
                     </div>
                 </div>
