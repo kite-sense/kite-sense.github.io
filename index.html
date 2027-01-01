@@ -66,6 +66,13 @@
         }
 
         .hero h1 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: baseline;
+            gap: 6px 0.3em;
+            margin-bottom: 18px;
+            text-align: center;
             font-size: clamp(36px, 5vw, 48px);
             font-weight: 700;
             letter-spacing: -0.025em;
@@ -73,7 +80,7 @@
         }
 
         .hero h1 span {
-            display: inline-block;
+            white-space: nowrap;
             font-size: 0.64em;
             font-weight: 500;
             letter-spacing: 0.04em;
@@ -82,13 +89,17 @@
 
         .hero-photo {
             grid-column: 2;
-            grid-row: 1 / 4;
+            grid-row: 2;
             align-self: center;
             width: 100%;
             aspect-ratio: 4 / 5;
             background: #e5e5e7;
             border: 1px solid var(--border);
             border-radius: 12px;
+        }
+
+        .hero-bio, .social-links {
+            grid-column: 1;
         }
 
         .hero-bio {
@@ -378,11 +389,12 @@
         @media (max-width: 768px) {
             .hero {
                 grid-template-columns: minmax(0, 1fr) clamp(60px, 18vw, 96px);
-                gap: 20px 14px;
+                gap: 30px 14px;
                 padding: 36px 0 40px;
             }
             .hero h1 {
                 align-self: center;
+                margin-bottom: 0;
                 font-size: clamp(24px, 7.2vw, 38px);
             }
             .hero-photo {
@@ -418,7 +430,7 @@
 <body>
     <div class="container">
         <header class="hero">
-            <h1>Yongzhong Wang <span lang="zh-Hans">王永仲</span></h1>
+            <h1>Yongzhong Wang <span lang="zh-Hans">「王永仲」</span></h1>
             <div class="hero-photo" aria-hidden="true"></div>
             <div class="hero-bio">
                 <p>Hi! I’m a fourth-year undergraduate studying Computer Science at the <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">Southern University of Science and Technology (SUSTech)</a>. I work with <a href="https://sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">Prof. Feng Zheng</a> in the VIP Lab at SUSTech and with <a href="https://cs.sjtu.edu.cn/en/jiaoshiml/dingyue.html" target="_blank" rel="noopener">Dr. Yue Ding</a> at Shanghai Jiao Tong University (SJTU).</p>
